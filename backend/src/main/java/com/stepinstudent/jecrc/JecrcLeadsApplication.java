@@ -1,0 +1,1 @@
+package com.stepinstudent.jecrc; import org.springframework.boot.SpringApplication;import org.springframework.boot.autoconfigure.SpringBootApplication; @SpringBootApplication public class JecrcLeadsApplication{public static void main(String[]a){SpringApplication.run(JecrcLeadsApplication.class,a);}}

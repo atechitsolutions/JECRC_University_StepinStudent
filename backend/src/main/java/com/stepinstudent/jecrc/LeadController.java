@@ -1,0 +1,3 @@
+package com.stepinstudent.jecrc;
+import jakarta.validation.Valid;import org.springframework.http.ResponseEntity;import org.springframework.web.bind.annotation.*;import java.util.Map;
+@RestController @RequestMapping("/api")public class LeadController{private final LeadService service;public LeadController(LeadService s){service=s;}@PostMapping("/leads")public ResponseEntity<?>create(@Valid @RequestBody LeadRequest r){Lead l=service.create(r);return ResponseEntity.ok(Map.of("leadId",l.getLeadId(),"message","Enquiry received"));}@GetMapping("/health")public Map<String,String>health(){return Map.of("status","UP");}}

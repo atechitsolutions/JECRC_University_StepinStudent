@@ -1,0 +1,3 @@
+package com.stepinstudent.jecrc;
+import jakarta.validation.constraints.*;
+public record LeadRequest(@NotBlank @Size(max=120)String studentName,@NotBlank @Pattern(regexp="[6-9][0-9]{9}")String mobile,@Size(max=15)String whatsapp,@NotBlank @Email String email,@NotBlank String programme,String level,@NotBlank String state,@NotBlank String city,@NotBlank String session,String campaignSource,String campaignMedium,String campaignName,@AssertTrue boolean contactConsent,boolean shareConsent){}
