@@ -1,0 +1,12 @@
+# StepinStudent JECRC University Admissions
+
+This is a StepinStudent-operated admissions information and enquiry page about JECRC University in Jaipur, Rajasthan. It is not the university's official website or application portal.
+
+## Primary page
+- [JECRC University admissions in Jaipur](https://ashasvitech.com/admission/jecrc_university): programme overview, enquiry form, admission FAQs and links to official university information.
+
+## Authoritative sources
+- [JECRC University](https://jecrcuniversity.edu.in/)
+- [Official application portal](https://jecrcuapplication.jecrcuniversity.edu.in/)
+
+Fees, cutoffs, programme availability, eligibility and application dates can change. Verify current details with JECRC University; do not infer missing details from this page.

@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+
+const root = resolve(process.cwd(), 'dist');
+const html = await readFile(resolve(root, 'index.html'), 'utf8');
+const sitemap = await readFile(resolve(root, 'sitemap.xml'), 'utf8');
+const robots = await readFile(resolve(root, 'robots.txt'), 'utf8');
+const redirects = await readFile(resolve(root, '_redirects'), 'utf8');
+const llms = await readFile(resolve(root, 'llms.txt'), 'utf8');
+const keywordCsv = await readFile(resolve(process.cwd(), '..', 'seo', 'keywords.csv'), 'utf8');
+const mapCsv = await readFile(resolve(process.cwd(), '..', 'seo', 'keyword-map.csv'), 'utf8');
+const title = html.match(/<title>(.*?)<\/title>/)?.[1];
+const description = html.match(/<meta name="description" content="(.*?)"/)?.[1];
+const h1Count = (html.match(/<h1(?:\s|>)/g) || []).length;
+const schemaText = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+
+assert.ok(title && title.length >= 50 && title.length <= 60, `Title length must be 50–60 characters; received ${title?.length || 0}.`);
+assert.ok(description && description.length >= 140 && description.length <= 160, `Description length must be 140–160 characters; received ${description?.length || 0}.`);
+assert.equal(h1Count, 1, 'Rendered page must contain exactly one H1.');
+assert.ok(html.includes('Get admission guidance') && html.includes('JECRC University admission FAQs'), 'Rendered HTML must include the enquiry form and FAQs.');
+assert.ok(html.includes('https://stepinstudents.com/'), 'Rendered HTML must link the StepinStudent home page.');
+assert.equal((html.match(/rel="canonical"/g) || []).length, 1, 'Rendered HTML must contain exactly one canonical link.');
+assert.ok(sitemap.includes('https://ashasvitech.com/admission/jecrc_university'), 'Sitemap must contain the page canonical URL.');
+assert.ok(robots.includes('Disallow: /api') && robots.includes('User-agent: GPTBot'), 'Robots rules must block private endpoints and allow named AI crawlers.');
+assert.match(redirects, /^\/all https:\/\/stepinstudents\.com\/ 301$/m, 'The legacy /all URL must redirect to StepinStudent.');
+assert.ok(llms.includes('https://ashasvitech.com/admission/jecrc_university') && llms.includes('Fees, cutoffs'), 'llms.txt must identify the page and warn about unverified details.');
+assert.ok(keywordCsv.split(/\r?\n/).length > 300, 'Keyword ideas must contain more than 300 rows.');
+const mappedRows = mapCsv.trim().split(/\r?\n/).slice(1);
+assert.equal(mappedRows.length, 5, 'The map must contain one primary and four secondary keywords.');
+assert.equal(new Set(mappedRows.map(row => row.split(',')[6])).size, 1, 'Mapped keywords must target one URL.');
+assert.ok(mappedRows.every(row => row.includes('"unverified"')), 'Volume and difficulty must remain unverified without data.');
+assert.ok(schemaText, 'Rendered page must include JSON-LD.');
+const schema = JSON.parse(schemaText);
+assert.ok(schema['@graph'].some(item => item['@type'] === 'FAQPage'), 'JSON-LD must contain the visible FAQ schema.');
+assert.ok(schema['@graph'].some(item => item['@type'] === 'BreadcrumbList'), 'JSON-LD must contain the breadcrumb schema.');
+const faq = schema['@graph'].find(item => item['@type'] === 'FAQPage');
+assert.ok(faq.mainEntity.length >= 5 && faq.mainEntity.length <= 8, 'The page must render 5–8 FAQ entries.');
+assert.ok(faq.mainEntity.every(item => {
+  const words = item.acceptedAnswer.text.trim().split(/\s+/).length;
+  return words >= 40 && words <= 60;
+}), 'FAQ answers must each contain 40–60 words.');
+console.log('SEO output checks passed.');
