@@ -1,6 +1,6 @@
 # JECRC University × StepinStudent — Admissions Enquiry Project
 
-A responsive JECRC University admissions enquiry landing page with React JSX, Vite, Tailwind CSS, Framer Motion and Lucide React; Java 17 Spring Boot REST backend; and MySQL persistence.
+A responsive JECRC University admissions enquiry landing page with React JSX, Vite, Tailwind CSS and Lucide React; Java 17 Spring Boot REST backend; and MySQL persistence.
 
 ## Branding and visual assets
 - Colour palette follows the supplied JECRC University website screenshots: vivid institutional red, white, charcoal/black and light neutral backgrounds.
@@ -40,6 +40,12 @@ npm install
 npm run dev
 ```
 Open the Vite URL printed in terminal (normally http://localhost:5173).
+
+## SEO build and deployment
+- `npm run build` generates the keyword files in `../seo/`, builds the Vite app, prerenders the admissions page into `dist/index.html`, and checks the output.
+- Set `VITE_BASE_PATH`, `VITE_CANONICAL_URL`, `VITE_GA4_MEASUREMENT_ID`, and `VITE_GSC_VERIFICATION` in the frontend build environment. The example uses `/admission/jecrc_university/` and the supplied hosting URL; replace the canonical URL if production differs.
+- The public assets include sitemap, robots, `llms.txt`, and a Netlify-compatible `/all` 301 rule. Deploy the build through a host that supports `_redirects` or configure the equivalent redirect at the host; domain-root robots/redirect rules may also need to be added to the main site's web-server configuration.
+- Production Lighthouse/Core Web Vitals checks require the deployed URL. Search Console and GA4 also require valid property IDs; do not use placeholder IDs.
 
 ## Backend setup — Java 17
 Requires JDK 17, Maven and MySQL.

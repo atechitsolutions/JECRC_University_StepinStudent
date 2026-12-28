@@ -1,11 +1,13 @@
 export const API_BASE=import.meta.env.VITE_API_BASE_URL||'http://localhost:8080/api';
 export const ADMIN_KEY=import.meta.env.VITE_ADMIN_API_KEY||'';
+export const SITE_URL=import.meta.env.VITE_CANONICAL_URL||'https://ashasvitech.com/admission/jecrc_university';
+export const STEPINSTUDENT_HOME='https://stepinstudents.com/';
 export const JECRC={
  name:'JECRC University',
  email:'admission@jecrcu.edu.in',
  phone:'1800-120-5616',
  address:'Plot No. IS-2036 to IS-2039, Ramchandrapura Industrial Area, Vidhani, Sitapura Extension, Jaipur – 303905, Rajasthan, India',
- logoUrl:'/assets/jecrc-logo-from-official-site-screenshot.png'
+ logoUrl:`${import.meta.env.BASE_URL}assets/jecrc-logo-from-official-site-screenshot.png`
 };
 export const media={
  // Real JECRC campus/student photographs sourced from JECRC University materials and university campus galleries.
