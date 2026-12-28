@@ -4,6 +4,7 @@ export const SITE_URL=import.meta.env.VITE_CANONICAL_URL||'https://ashasvitech.c
 export const STEPINSTUDENT_HOME='https://stepinstudents.com/';
 export const JECRC={
  name:'JECRC University',
+ officialWebsite:'https://jecrcuniversity.edu.in/',
  email:'admission@jecrcu.edu.in',
  phone:'1800-120-5616',
  address:'Plot No. IS-2036 to IS-2039, Ramchandrapura Industrial Area, Vidhani, Sitapura Extension, Jaipur – 303905, Rajasthan, India',
@@ -18,14 +19,14 @@ export const media={
  activities:'https://timesofindia.indiatimes.com/photo/msid-68188698/68188698.jpg?resizemode=4'
 };
 export const official={
- home:'https://jecrcuniversity.edu.in/',
- overview:'https://jecrcuniversity.edu.in/overview/',
- admissions:'https://jecrcuniversity.edu.in/',
- programs:'https://jecrcuniversity.edu.in/gallery/',
- gallery:'https://jecrcuniversity.edu.in/gallery/',
- sports:'https://jecrcuniversity.edu.in/sports-at-ju/',
- apply:'https://jecrcuapplication.jecrcuniversity.edu.in/',
- contact:'https://jecrcuniversity.edu.in/contact-us/',
- faq:'https://jecrcuniversity.edu.in/faq/',
- prospectus:'https://jecrcuniversity.edu.in/wp-content/uploads/2026/03/Prospectus-2026_Final.pdf'
+ home:'https://stepinstudents.com/',
+ overview:'https://stepinstudents.com/',
+ admissions:'https://stepinstudents.com/',
+ programs:'https://stepinstudents.com/',
+ gallery:'https://stepinstudents.com/',
+ sports:'https://stepinstudents.com/',
+ apply:'https://stepinstudents.com/',
+ contact:'https://stepinstudents.com/',
+ faq:'https://stepinstudents.com/',
+ prospectus:'https://stepinstudents.com/'
 };

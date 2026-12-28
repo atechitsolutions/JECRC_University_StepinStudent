@@ -20,10 +20,10 @@ const schema={
  '@graph':[
   {'@type':'Organization',name:'StepinStudent',url:STEPINSTUDENT_HOME},
   {'@type':'WebSite',name:'StepinStudent JECRC University Admissions',url:canonicalUrl},
-  {'@type':'EducationalOrganization',name:JECRC.name,url:official.home,address:{'@type':'PostalAddress',streetAddress:'Plot No. IS-2036 to IS-2039, Ramchandrapura Industrial Area, Vidhani, Sitapura Extension',addressLocality:'Jaipur',addressRegion:'Rajasthan',postalCode:'303905',addressCountry:'IN'}},
-  {'@type':'WebPage',name:'JECRC University Admission Jaipur',url:canonicalUrl,about:{'@type':'EducationalOrganization',name:JECRC.name,url:official.home}},
+  {'@type':'EducationalOrganization',name:JECRC.name,url:JECRC.officialWebsite,address:{'@type':'PostalAddress',streetAddress:'Plot No. IS-2036 to IS-2039, Ramchandrapura Industrial Area, Vidhani, Sitapura Extension',addressLocality:'Jaipur',addressRegion:'Rajasthan',postalCode:'303905',addressCountry:'IN'}},
+  {'@type':'WebPage',name:'JECRC University Admission Jaipur',url:canonicalUrl,about:{'@type':'EducationalOrganization',name:JECRC.name,url:JECRC.officialWebsite}},
   {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'StepinStudent',item:STEPINSTUDENT_HOME},{'@type':'ListItem',position:2,name:'JECRC University Admissions',item:canonicalUrl}]},
-  ...programmes.map(programme=>({'@type':'Course',name:programme.name,provider:{'@type':'EducationalOrganization',name:JECRC.name,url:official.home}})),
+  ...programmes.map(programme=>({'@type':'Course',name:programme.name,provider:{'@type':'EducationalOrganization',name:JECRC.name,url:JECRC.officialWebsite}})),
   {'@type':'FAQPage',mainEntity:faqs.map(([question,answer])=>({'@type':'Question',name:question,acceptedAnswer:{'@type':'Answer',text:answer}}))}
  ]
 };
